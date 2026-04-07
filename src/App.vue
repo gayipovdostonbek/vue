@@ -13,6 +13,11 @@
     <ul>
       <li v-for="task in tasks" :key="task.id">
         {{ task.title }}
+        <input
+          type="checkbox"
+          :checked="task.completed"
+          @change="toggleTasks(task.id)"
+        />
         <button class="delete-btn" @click="removeTask(task.id)">Remove</button>
       </li>
     </ul>
@@ -45,12 +50,22 @@ const addTask = () => {
       title: newtask.value,
       completed: false,
     });
+    alert(`"${newtask.value}" vazifasi muvaffaqiyatli qo'shildi!`);
     newtask.value = "";
+  }
+};
+
+const toggleTasks = (id) => {
+  const task = tasks.value.find((task) => task.id === id);
+  if (task) {
+    task.completed = !task.completed;
+    alert(`"${task.title}" vazifasi holati muvaffaqiyatli saqlandi!`);
   }
 };
 
 const removeTask = (id) => {
   tasks.value = tasks.value.filter((task) => task.id !== id);
+  alert(`Vazifa muvaffaqiyatli o'chirildi!`);
 };
 
 console.log(newtask);
